@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomy AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #1f6feb;
+      color: white;
+      font-weight: bold;
+    }
+    .output {
+      margin-top: 20px;
+      width: 80%;
+      background: #161b22;
+      border-radius: 10px;
+      padding: 10px;
+      white-space: pre-wrap;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💡 Tomy AI</h1>
+  <textarea id="input" placeholder="Tulis pertanyaan di sini..."></textarea>
+  <button onclick="askAI()">Tanya AI</button>
+  <div class="output" id="output">Jawaban akan muncul di sini...</div>
+
+  <script>
+    async function askAI() {
+      const question = document.getElementById("input").value;
+      const output = document.getElementById("output");
+      output.textContent = "⏳ Sedang berpikir...";
+
+      const res = await fetch("/api/gemini?prompt=" + encodeURIComponent(question));
+      const data = await res.json();
+      output.textContent = data.reply || "Gagal mendapatkan jawaban 😢";
+    }
+  </script>
+</body>
+</html>
