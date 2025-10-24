@@ -1,0 +1,33 @@
+document.getElementById("chat-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = document.getElementById("user-input");
+  const chatBox = document.getElementById("chat-box");
+  const userText = input.value.trim();
+  if (!userText) return;
+
+  // tampilkan pesan user
+  chatBox.innerHTML += `<div class="user">${userText}</div>`;
+  input.value = "";
+
+  // tampilkan status "mengetik..."
+  const botMsg = document.createElement("div");
+  botMsg.classList.add("bot");
+  botMsg.textContent = "Mengetik...";
+  chatBox.appendChild(botMsg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  try {
+    const res = await fetch("/api/gemini", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: userText }),
+    });
+
+    const data = await res.json();
+    botMsg.textContent = data.reply || "⚠️ Terjadi kesalahan, coba lagi nanti.";
+  } catch (err) {
+    botMsg.textContent = "⚠️ Gagal koneksi ke server.";
+  }
+
+  chatBox.scrollTop = chatBox.scrollHeight;
+});
